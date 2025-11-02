@@ -1,2 +1,0 @@
-# algebraic effects
-Ningning Xie
