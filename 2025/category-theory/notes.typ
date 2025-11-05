@@ -40,10 +40,13 @@
   $g : b -> a$ such that $f compose g = "Id"$ and $g compose f = "Id"$
 ]
 
-#remark[
-  Given any category $cal(C)$, we always get a new category $"isos"(cal(C))$ by restricting the morphisms to be isomorphisms.
+#definition("Sections, Retractions")[
+  A pair $(s, r)$ of morphisms $s : a -> b$ and $r : b -> a$ in $cal(C)$
+  are called a section-retraction pair if $r compose s = "Id"_a$. $s$ is called the section and $r$ is called the retraction.
+]
 
-  $
-    "isos"(cal(C))_0 = cal(C)_0 quad "isos"(cal(C))(X, Y) = {f in cal(C)(X, Y) | f " is an isomorphism" }
-  $
+= Universal Properties
+
+#definition("Initial Object")[
+  Let $cal(C)$ be a category. An object $A in cal(C)_0$ is initial if there is exactly one morphism from $A$ to any object $B in cal(C)_0$.
 ]

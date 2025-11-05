@@ -1,4 +1,5 @@
 #import "@preview/ctheorems:1.1.3": *
+#import "@preview/note-me:0.5.0": *
 #show: thmrules.with(qed-symbol: $square$)
 
 #let definition = thmbox("definition", "Definition", inset: (x: 1.2em, top: 1em))
@@ -13,7 +14,7 @@
 
 #set heading(numbering: "1.1.")
 
-= Exercises
+= Categories
 
 #exercise[
   Prove that the following is a category.
@@ -207,4 +208,194 @@ any loops other than the identity morphism.
   $
 
   Therefore, $forall a in A, b in B : a = g(b) => f(a) = b$. Since $f$ was an arbitrary isomorphism, this proves that isomorphisms in *Set* are bijections.
+]
+
+#exercise[
+  Construct two diﬀerent section-retraction pairs between
+  the type Bool of booleans and the type Int of integers in Haskell.
+]
+
+#answer[
+  Consider the following functions.
+
+  ```haskell
+  section :: Bool -> Int
+  section True = 0
+  section False = 1
+
+  retraction :: Int -> Bool
+  retraction = (==) 0
+  ```
+
+  Note that,
+
+  $
+    ("retraction" compose "section") "True" & = "retraction"("section"("True")) \
+                                            & = "retraction"(0) \
+                                            & = "True" \
+                                            & = "Id"_("Bool")
+  $
+
+  $
+    ("retraction" compose "section") "False" & = "retraction"("section"("False")) \
+                                             & = "retraction"(1) \
+                                             & = "False" \
+                                             & = "Id"_("Bool")
+  $
+
+  We can create another section-retraction pair by swapping 0 for any
+  other integer.
+]
+
+#exercise[
+  Show that the type Maybe a is a retract of the type [a].
+]
+
+#proof[
+  Consider the following functions.
+
+  ```haskell
+  section :: [a] -> Maybe a
+  section [] = Nothing
+  section (x:_) = Just x
+
+  retraction :: Maybe a -> [a]
+  retraction Nothing = []
+  retraction Just x = [x]
+  ```
+
+  Note that,
+
+  $
+    ("retraction" compose "section") [] & = "retraction"("section"([])) \
+                                        & = "retraction"("Nothing") \
+                                        & = [] \
+                                        & = "Id"_([a])
+  $
+
+  $
+    ("retraction" compose "section") [x] & = "retraction"("section"([x])) \
+                                         & = "retraction"("Just" x) \
+                                         & = [x] \
+                                         & = "Id"_([a])
+  $
+]
+
+= Universal Properties
+
+#exercise[
+  Does the category $dot$ have an initial object?
+]
+
+#answer[
+  No. There are no objects in $dot$.
+]
+
+#exercise[
+  Does the following category $cal(C)$ have an initial object?
+  $
+    A quad B
+  $
+]
+
+#answer[
+  No. There is no morphism in $cal(C)(A, B)$.
+]
+
+#exercise[
+  Does the following category $cal(C)$ have an initial object?
+  $
+    A -> B
+  $
+]
+
+#answer[
+  Yes. The identity morphism maps $A$ to $A$ and there is exactly
+  one morphism in $cal(C)(A, B)$. Therefore, $A$ is the initial object.
+]
+
+#exercise[
+  Does the following category $cal(C)$ have an initial object?
+  $
+    A <-> B
+  $
+]
+
+#answer[
+  Yes. Both $A$ and $B$ are initial objects. The identity morphisms
+  map $A$ and $B$ to themselves and there is a unique morphism from $A$ to $B$ and from $B$ to $A$.
+]
+
+#exercise[
+  Does the following category $cal(C)$ have an initial object?
+  $
+    A arrows.rr B
+  $
+]
+
+#answer[
+  No. There are two morphisms from $A$ to $B$ and no morphism from
+  $B$ to $A$.
+]
+
+#exercise[
+  Identify an initial object in the category *Set*. Prove that it is an initial object.
+]
+
+#proof[
+  The empty set $emptyset$ is the inital object in the category *Set*. For any set $x in bold("Set")$, the number of functions from $emptyset$ to $x = |x|^(|emptyset|) = |x|^0 = 1$. Therefore, there is exactly single one from the empty set to any other set.
+]
+
+#exercise[
+  Identify an initial object in the category $cal(L)$ of Lean types. Prove
+  that it is indeed initial.
+]
+
+#proof[
+  The empty type Empty is the initial object. Empty.Elim is a function from $e$ to any type $t in cal(L)_0$. Therefore, the following function
+
+  $
+    "fromFalse" : "Empty" -> t = lambda x : "Empty" . "Empty.Elim" x
+  $
+
+  is the morphism from Empty to any object in $cal(L)_0$.
+
+]
+
+#todo[
+  Ask Anton. Not sure how to prove this.
+]
+
+#exercise[
+  Let $A$ and $A'$ be initial objects in $cal(C)$. Construct an isomorphism $i : A ~ A'$.
+]
+
+#proof[
+  Let $A$ and $A'$ be a initial objects in an arbitrary category $cal(C)$.
+  Therefore, there exists a morphism $f: A -> A'$ and a morphism $g: A' -> A$.
+  Note that,
+
+  $
+    f compose g = "Id"_(A') "and" g compose f = "Id"_A
+  $
+
+  Therefore, $f$ is an isomorphism on $A$ and A' with inverse $g$.
+]
+
+#exercise[
+  Let $A$ be an initial object in $cal(C)$, and let $A'$ be isomorphic to $A$ (via an isomorphism $i: A ~ A'$). Show that $A'$ is an initial object of $cal(C)$.
+]
+
+#proof[
+  Assume that $A$ is an initial object in $cal(C)$ and let $A'$ be isomorphic
+  to $A$. Therefore, there exists a morphism $f : A' -> A$.
+
+  Let $B in cal(C)_0$ be an arbitrary element. Since $A$ is an initial object, there exists a morphism $g : A -> B$. Therefore,
+
+  $
+    (g compose f)(A') & = g(f(A')) = g(A) = B
+  $
+
+  Since $B$ was an arbitrary element, there is a morphism from $A'$ to
+  all objects in $cal(C)$.
 ]
