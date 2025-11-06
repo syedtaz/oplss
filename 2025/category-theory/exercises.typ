@@ -281,6 +281,45 @@ any loops other than the identity morphism.
   $
 ]
 
+#exercise[
+  In the category of sets, show that a morphism $f : X -> Y$ is a monomorphism if and only if it is injective.
+]
+
+#proof[
+  *$f : X -> Y$ is a monomorphism $=>$ $f$ is injective.*
+
+  Assume that $f$ is a monomorphism. Let $x_1, x_2 in X$ be arbitrary elements
+  such that $f(x_1) = f(x_2)$. Let $g_1, g_2 : bb(1) -> X$ be the following morphisms where $bb(1)$ is the singleton set ${{}}$.
+
+  $
+    g_1 : bb(1) -> X : { {} } -> x_1 \
+    g_2 : bb(1) -> X : { {} } -> x_2
+  $
+
+  Since $f$ is monomorphic,
+
+  $
+    (f compose g_1)({{}}) & = (f compose g_2)({{}}) \
+          => f(g_1({{}})) & = f(g_2({{}})) \
+             => g_1({{}}) & = g_2({{}}) \
+                   => x_1 & = x_2
+  $
+
+  *$f$ is injective $=>$ $f : X -> Y$ is a monomorphism.*
+
+  Assume that $f$ is injective. Let $g_1, g_2 : Z -> X$  be arbitrary morphisms  such that $f compose g_1 = f compose g_2$. Let $z in Z$ be an arbitrary element. Therefore, by the definition of an injective function,
+
+  $
+    (f compose g_1)(z) & = (f compose g_2)(z)
+                         => f(g_1(z)) & = f(g_2(z))
+                                        => g_1(z) & = g_2(z)
+  $
+
+  Since $g_1, g_2$ have the same domain, codomain and $z$ was an arbitrary element, the axiom of functional extensionality implies that $g_1 = g_2$. Therefore, $f$ is a monomorphism.
+
+]
+
+
 = Universal Properties
 
 #exercise[
@@ -398,4 +437,29 @@ any loops other than the identity morphism.
 
   Since $B$ was an arbitrary element, there is a morphism from $A'$ to
   all objects in $cal(C)$.
+
+  Assume for the sake of contradiction that this morphism is not unique. Therefore
+
+]
+
+#exercise[
+  Let $(X,<=)$ be a poset. Describe what an initial object looks like in *Pos*$(X,<=)$.
+]
+
+#proof[
+  The initial object is the minimal element.
+
+  Let $x in X$ be a minimal element and let $y in X$ be an arbitrary element.
+  Since $x$ is minimal, $x <= y$ and thus there is a morphism from $x$ to $y$.
+  Since a poset is a preorder, this morphism is unique.
+]
+
+#exercise[
+  Construct a category that does not have an initial object.
+]
+
+#proof[
+  The category *Pos*$(bb(Z), <=)$ does not have an initial object.
+
+  Let $x in bold("Pos")(Z, <=)_0$ be an initial object. Then $x - 1 in bold("Pos")(Z, <=)_0$ and there is a morphism from $x-1$ to $x$ but not the other way around. Therefore, $x$ cannot be an initial object.
 ]

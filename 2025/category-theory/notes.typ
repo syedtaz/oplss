@@ -45,8 +45,17 @@
   are called a section-retraction pair if $r compose s = "Id"_a$. $s$ is called the section and $r$ is called the retraction.
 ]
 
+#definition("Monomorphism")[
+  Let $f : a -> b$ be a morphism in $cal(C)$. We say that $f$ is a monomorphism
+  if, for any two morphisms $g_1, g_2 : z -> a$, we have
+
+  $ f compose g_1 = f compose g_2 => g_1 = g_2 $
+]
+
 = Universal Properties
 
 #definition("Initial Object")[
   Let $cal(C)$ be a category. An object $A in cal(C)_0$ is initial if there is exactly one morphism from $A$ to any object $B in cal(C)_0$.
 ]
+
+
