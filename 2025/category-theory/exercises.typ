@@ -463,3 +463,72 @@ any loops other than the identity morphism.
 
   Let $x in bold("Pos")(Z, <=)_0$ be an initial object. Then $x - 1 in bold("Pos")(Z, <=)_0$ and there is a morphism from $x-1$ to $x$ but not the other way around. Therefore, $x$ cannot be an initial object.
 ]
+
+== Products
+
+#exercise[
+  Does the category $dot$ have products?
+]
+
+#answer[
+  No. There are no objects in $dot$.
+]
+
+#exercise[
+  Does the category $A -> B$ have products?
+]
+
+#answer[
+  No.
+]
+
+#exercise[
+  Does the category $A arrows.lr B$ have products?
+]
+
+#answer[
+  No.
+]
+
+#exercise[
+  Does the category $A arrows.rr B$ have products?
+]
+
+#answer[
+  No.
+]
+
+#exercise[
+  Identify a product of sets $X$ and $Y$ in the category Set of sets. Prove that it is indeed a product.
+]
+
+#proof[
+  The product in Set is the cartesian product $X times Y$.
+]
+
+#exercise[
+  Identify a product of types A and B in the category
+  $cal(L)$ of Lean types. Prove that it is indeed a product.
+]
+
+#proof[
+
+]
+
+#exercise[
+  Let $(X,<=)$ be a poset. Describe what a product looks like in *Pos*$(X,<=)$.
+]
+
+#proof[
+
+]
+
+#exercise[
+  Given two products of $A$ and $B$ in a category $cal(C)$, construct an isomorphism between them, that is, between their underlying objects.
+]
+
+#proof[
+
+]
+
+== Coproducts
