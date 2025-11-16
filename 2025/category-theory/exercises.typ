@@ -701,32 +701,24 @@ any loops other than the identity morphism.
   Does the category $A -> B$ have products?
 ]
 
-#answer[
-  No.
-]
 
 #exercise[
   Does the category $A arrows.lr B$ have products?
 ]
 
-#answer[
-  No.
-]
 
 #exercise[
   Does the category $A arrows.rr B$ have products?
 ]
 
-#answer[
-  No.
-]
 
 #exercise[
   Identify a product of sets $X$ and $Y$ in the category Set of sets. Prove that it is indeed a product.
 ]
 
-#proof[
-  The product in Set is the cartesian product $X times Y$.
+#todo[
+  Cartesian product. Projection functions $pi_l : (a, b) = a$
+  and $pi_r : (a, b) = b$.
 ]
 
 #exercise[
@@ -734,26 +726,15 @@ any loops other than the identity morphism.
   $cal(L)$ of Lean types. Prove that it is indeed a product.
 ]
 
-#proof[
-
+#todo[
+  Tuple type. Projection functions $pi_l : (T, Y) = T$
+  and $pi_r : (T, Y) = Y$.
 ]
 
 #exercise[
   Let $(X,<=)$ be a poset. Describe what a product looks like in *Pos*$(X,<=)$.
 ]
 
-#proof[
-
+#todo[
+  If I draw the post as a digraph, the product looks like the least upper bound.
 ]
-
-#exercise[
-  Given two products of $A$ and $B$ in a category $cal(C)$, construct an isomorphism between them, that is, between their underlying objects.
-]
-
-#proof[
-
-]
-
-== Coproducts
-
-== Functors
