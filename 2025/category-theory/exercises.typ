@@ -237,6 +237,15 @@ any loops other than the identity morphism.
   Describe the isomorphisms in *Pos*.
 ]
 
+The category of posets, denoted by Pos, is the category specified by
+the following data:
+• An object is a poset (X,≤).
+• A morphism from a poset (X,≤X) to (Y,≤Y) consists of a function f : X → Y
+such that the following property holds:
+∀x1,x2 ∈ X : x1 ≤X x2 = ⇒ f(x1) ≤Y f(x2).
+• The identity morphism on (X,≤X) is the identity function on X.
+• The composition given by the composition of functions.
+
 #answer[
   Isomorphisms in the category of partially ordered sets are bijections
   that preserve order.
@@ -641,7 +650,7 @@ any loops other than the identity morphism.
 ]
 
 #todo[
-  How do I know this is unique though?
+  How do I know this is unique though? (extensionality)
 ]
 
 #exercise[
@@ -677,6 +686,10 @@ any loops other than the identity morphism.
   which is the definition of an isomorphism.
 ]
 
+#todo[
+  Uniqueness
+]
+
 #exercise[
   Construct a category that does not have an terminal object.
 ]
@@ -685,56 +698,4 @@ any loops other than the identity morphism.
   Consider *Pre*$(bb(N), <=)$ where $<=$ is the less than or equal
   to relation. Assume for the sake of contradiction that there is a terminal object $x$. Then, for all
   $y in bb(N) : y <= x$ and $x lt.neq y$. However, we have $x + 1 in bb(N)$ and $forall y in bb(N), y <= x + 1$ and $x <= x + 1$. Therefore, there is no terminal element.
-]
-
-== Products
-
-#exercise[
-  Does the category $dot$ have products?
-]
-
-#answer[
-  No. There are no objects in $dot$.
-]
-
-#exercise[
-  Does the category $A -> B$ have products?
-]
-
-
-#exercise[
-  Does the category $A arrows.lr B$ have products?
-]
-
-
-#exercise[
-  Does the category $A arrows.rr B$ have products?
-]
-
-
-#exercise[
-  Identify a product of sets $X$ and $Y$ in the category Set of sets. Prove that it is indeed a product.
-]
-
-#todo[
-  Cartesian product. Projection functions $pi_l : (a, b) = a$
-  and $pi_r : (a, b) = b$.
-]
-
-#exercise[
-  Identify a product of types A and B in the category
-  $cal(L)$ of Lean types. Prove that it is indeed a product.
-]
-
-#todo[
-  Tuple type. Projection functions $pi_l : (T, Y) = T$
-  and $pi_r : (T, Y) = Y$.
-]
-
-#exercise[
-  Let $(X,<=)$ be a poset. Describe what a product looks like in *Pos*$(X,<=)$.
-]
-
-#todo[
-  If I draw the post as a digraph, the product looks like the least upper bound.
 ]
