@@ -40,7 +40,7 @@
 
   2. Right Unit Law: For any morphism $f in cal(C)(X, Y)$
 
-  $ "Id"_X compose f = f $
+  $ "Id"_Y compose f = f $
 
   3. Associative Law. For any morphisms $f in cal(C)(X, Y), g in cal(C)(Y, Z)$ and $h in cal(C)(Z, W)$, we have that
 
@@ -167,31 +167,31 @@
 
 // = Inductive Datatypes
 
-// = Natural Transformations
+= Natural Transformations
 
-// #definition("Natural Transformation")[
-//   Let $F, G: C -> D$ be functors. A natural transformation $alpha$ from $F$ to $G$
-//   consists of the following data: For each $X in "ob" cal(C)$, a morphism $alpha_X in cal(D)(F(X), G(X))$.
+#definition("Natural Transformation")[
+  Let $F, G: cal(C) -> cal(D)$ be functors. A natural transformation $alpha$ from $F$ to $G$
+  consists of the following data: For each $X in "ob" cal(C)$, a morphism $alpha_X in cal(D)(F(X), G(X))$.
 
-//   We call $alpha$ a natural isomorphism if for each $X in "ob" cal(C)$,
-//   we have that $alpha_X$ is an isomorphism in D.
+  We call $alpha$ a natural isomorphism if for each $X in "ob" cal(C)$,
+  we have that $alpha_X$ is an isomorphism in D.
 
-//   This data should satisfy the following naturality condition: For each
-//   $f in cal(C)(X, Y)$, the following diagram should commute.
-
-
-//   #set align(center)
-//   #diagram({
-//     let (fx, gx, fy, gy) = ((0, 0), (1, 0), (0, 1), (1, 1))
-//     node(fx, $F(X)$)
-//     node(gx, $G(X)$)
-//     node(fy, $F(Y)$)
-//     node(gy, $G(Y)$)
-//     edge(fx, gx, $alpha_X$, "->")
-//     edge(fy, gy, $alpha_Y$, "->")
-//     edge(fx, fy, $F(f)$, "->")
-//     edge(gx, gy, $G(f)$, "->")
-//   })
+  This data should satisfy the following naturality condition: For each
+  $f in cal(C)(X, Y)$, the following diagram should commute.
 
 
-// ]
+  #set align(center)
+  #diagram({
+    let (fx, gx, fy, gy) = ((0, 0), (1, 0), (0, 1), (1, 1))
+    node(fx, $F(X)$)
+    node(gx, $G(X)$)
+    node(fy, $F(Y)$)
+    node(gy, $G(Y)$)
+    edge(fx, gx, $alpha_X$, "->")
+    edge(fy, gy, $alpha_Y$, "->")
+    edge(fx, fy, $F(f)$, "->")
+    edge(gx, gy, $G(f)$, "->")
+  })
+
+
+]

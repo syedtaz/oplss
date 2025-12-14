@@ -464,28 +464,11 @@
   $
 ]
 
-#answer[]
-
 #exercise[
   Let $cat$ be a category and let $R in "ob" cat$. Construct a functor $cat(R, -): cat -> ss$ that, on objects, is given by
 
   $
     (cat(R, -))X := cat(R, X)
-  $
-]
-
-#proof[
-  Let $cat$ be an arbitray category and let $R in ob cat$. Let
-
-  $
-    (cat(R, -))X := cat(R, X)
-  $
-
-  i.e the objects in this category are all morphisms between these two objects in $cat$.
-  Let $f in cat(X, Y)$, then
-
-  $
-    (cat(R, -))(f) =
   $
 ]
 
@@ -501,8 +484,75 @@
 
 ]
 
-// #exercise[
-//   Can you characterize/describe the functors from $monoid(M, m, e)$ to $ss$?
-// ]
+#definition[
+  The identity functor on a category $cat$ is specified by the following data.
 
-// #proof[]
+  - The function on objects is given by $ob cat -> ob cat : X |-> X$.
+
+  - The function on morphisms is given by $cat(X, Y) -> cat (X, Y) : f -> f$ for all $X, Y in ob cat$.
+]
+
+#exercise[
+  Show that the identity functor is a functor.
+]
+
+#proof[
+  Given some arbitrary category $cat$ and the identity functor $F$ over $cat$, note that
+
+  $
+    F(id_X) = id_X = id_(F(X))
+  $
+
+  and for each $f in cal(C)(X, Y)$ and $g in cal(C)(Y, Z)$,
+  note that
+
+  $
+    F (g compose f) & = g compose f = F(g) compose F(f)
+  $
+]
+
+#definition[
+  Let $cal(C), cal(D), cal(E)$ be categories and let $F : cal(C) -> cal(D),
+  G: cal(D) -> cal(E)$ be functors. The composition functor $F dot G$ is defined
+  by:
+
+  - The function on objects $ob cat -> ob cal(E) : X |-> G(F(X))$
+  - For each $X, Y in ob cat$, a function on morphisms $f |-> G(F(f))$
+]
+
+#exercise[
+  Show that $F dot G$ is a functor.
+]
+
+#proof[
+  Let $X in ob cat$. Note that $(F dot G) id_X = G(F(id_X)) = id_(G(F(X)))$.
+
+  Let $a in cat(X, Y)$ and $b in cat(Y, Z)$. Note that,
+
+  $
+    (F dot G)(b compose a) & = G(F(b compose a)) \
+                           & = G(F(b) compose F(a)) quad    & text("F is a functor") \
+                           & = G(F(b)) compose G(F(a)) quad & text("G is a functor")
+  $
+]
+
+#exercise[
+  Show that the category of categories is a category.
+]
+
+#proof[
+  Let $cal(C), cal(D)$ be arbitrary categories and let $F in bold("Cat")(cal(C), cal(D))$ be an arbitrary morphism. Note that,
+
+  $
+    id_D compose F = F quad "and" quad F compose id_C = F
+  $
+
+  Let $F in bold("Cat")(cal(C), cal(D)), G in bold("Cat")(cal(D), cal(E)), H in bold("Cat")(cal(E), cal(F))$. Let $C$ be a category. Note that,
+
+  $
+    (H compose (G compose F))(C) & = H(G(F(C))) \
+                                 & = (H(G))(F(C)) \
+                                 & =(H compose G)(F(C)) \
+                                 & = ((H compose G) compose F)) C
+  $
+]
